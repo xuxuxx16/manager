@@ -26,7 +26,7 @@ html,body{background:var(--bg1);color:var(--t1);font-family:-apple-system,BlinkM
 .fg{margin-bottom:10px;}
 .fg label{display:block;font-size:11px;color:var(--t2);margin-bottom:3px;font-weight:500;}
 .fr{display:flex;gap:8px;}.fr .fg{flex:1;}
-input[type="text"],input[type="password"],input[type="number"],input[type="date"],textarea,select{width:100%;padding:8px 10px;background:var(--bg4);border:1px solid var(--bd);border-radius:7px;color:var(--t1);font-size:13px;outline:none;}
+input[type="text"],input[type="password"],input[type="number"],input[type="date"],input[type="datetime-local"],textarea,select{width:100%;padding:8px 10px;background:var(--bg4);border:1px solid var(--bd);border-radius:7px;color:var(--t1);font-size:13px;outline:none;}
 input:focus,textarea:focus,select:focus{border-color:var(--bdf);box-shadow:0 0 0 2px var(--acg);}
 input::placeholder,textarea::placeholder{color:var(--t3);}
 textarea{resize:vertical;min-height:60px;font-family:inherit;}
@@ -60,14 +60,20 @@ select option{background:var(--bg4);color:var(--t1);}
 .chart-bar{width:100%;background:var(--ac);border-radius:4px 4px 0 0;min-height:2px;transition:height .3s;}
 .chart-bar-label{font-size:9px;color:var(--t3);margin-top:4px;white-space:nowrap;}
 .chart-bar-value{font-size:9px;color:var(--t2);margin-bottom:2px;}
-.vid-item{background:var(--bg2);border:1px solid var(--bd);border-radius:8px;padding:10px;margin-bottom:8px;cursor:pointer;transition:border-color .2s;}
+.vid-item{background:var(--bg2);border:1px solid var(--bd);border-radius:8px;padding:10px;margin-bottom:8px;cursor:pointer;transition:border-color .2s;display:flex;gap:10px;align-items:flex-start;}
 .vid-item:hover{border-color:var(--ac);}
-.vid-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;}
-.vid-title{font-size:13px;font-weight:600;color:var(--t1);}
-.vid-date{font-size:11px;color:var(--t3);}
-.vid-stats{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--t2);}
-.vid-stats span{display:flex;align-items:center;gap:3px;}
+.vid-thumb{width:70px;height:52px;border-radius:6px;object-fit:cover;flex-shrink:0;}
+.vid-thumb-empty{width:70px;height:52px;border-radius:6px;background:var(--bg4);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.vid-info{flex:1;min-width:0;}
+.vid-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;}
+.vid-title{font-size:13px;font-weight:600;color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.vid-date{font-size:10px;color:var(--t3);white-space:nowrap;margin-left:6px;}
+.vid-stats{display:flex;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--t2);}
+.vid-stats span{display:flex;align-items:center;gap:2px;}
 .vid-stats strong{color:var(--t1);}
+.upload-mini{border:1px dashed var(--bd);border-radius:6px;padding:12px;text-align:center;cursor:pointer;font-size:11px;color:var(--t3);transition:all .2s;}
+.upload-mini:hover{border-color:var(--ac);color:var(--t2);}
+.upload-mini img{max-height:80px;border-radius:4px;}
 .chat-box{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;overflow:hidden;margin-bottom:14px;}
 .chat-messages{height:360px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;}
 .chat-msg{max-width:85%;padding:8px 12px;border-radius:10px;font-size:13px;line-height:1.5;word-wrap:break-word;}
@@ -83,12 +89,12 @@ select option{background:var(--bg4);color:var(--t1);}
 .empty{text-align:center;padding:30px 14px;color:var(--t3);}.empty .eic{font-size:40px;margin-bottom:6px;}
 .modal-bg{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.85);z-index:1000;align-items:center;justify-content:center;padding:14px;}
 .modal-bg.on{display:flex;}
-.modal{background:var(--bg3);border:1px solid var(--bd);border-radius:12px;padding:18px;max-width:500px;width:100%;max-height:80vh;overflow-y:auto;}
+.modal{background:var(--bg3);border:1px solid var(--bd);border-radius:12px;padding:18px;max-width:520px;width:100%;max-height:85vh;overflow-y:auto;}
 .modal-t{font-size:16px;font-weight:600;margin-bottom:12px;color:var(--t1);}
 .modal-a{display:flex;gap:6px;justify-content:flex-end;margin-top:14px;}
 .style-row{display:flex;gap:4px;align-items:center;}
 .style-row select{flex:1;}
-@media(max-width:640px){.fr{flex-direction:column;gap:0;}.hd h1{font-size:20px;}.tab{padding:7px 8px;font-size:11px;}.stat-grid{grid-template-columns:repeat(2,1fr);}.chat-messages{height:280px;}}
+@media(max-width:640px){.fr{flex-direction:column;gap:0;}.hd h1{font-size:20px;}.tab{padding:7px 8px;font-size:11px;}.stat-grid{grid-template-columns:repeat(2,1fr);}.chat-messages{height:280px;}.vid-thumb,.vid-thumb-empty{width:55px;height:42px;}}
 </style>
 </head>
 <body>
@@ -96,10 +102,7 @@ select option{background:var(--bg4);color:var(--t1);}
   <header class="hd">
     <h1>📊 小红书数据管家</h1>
     <p>视频数据统计 · 风格分析 · AI对话 · 运营复盘</p>
-    <div class="tsw">
-      <button class="on" onclick="setTheme('dark',this)">🌙 深夜</button>
-      <button onclick="setTheme('light',this)">☀️ 日间</button>
-    </div>
+    <div class="tsw"><button class="on" onclick="setTheme('dark',this)">🌙 深夜</button><button onclick="setTheme('light',this)">☀️ 日间</button></div>
   </header>
   <nav class="tabs">
     <button class="tab on" onclick="sw('api',this)">⚙️</button>
@@ -130,8 +133,12 @@ select option{background:var(--bg4);color:var(--t1);}
     <div class="card">
       <div class="card-t">➕ 录入视频数据</div>
       <div class="fr">
-        <div class="fg"><label>视频标题/描述</label><input type="text" id="vTitle" placeholder="如：骑士礼微动视频"/></div>
-        <div class="fg"><label>发布日期</label><input type="date" id="vDate"/></div>
+        <div class="fg"><label>视频标题</label><input type="text" id="vTitle" placeholder="如：骑士礼微动视频"/></div>
+        <div class="fg"><label>发布时间</label><input type="datetime-local" id="vDate"/></div>
+      </div>
+      <div class="fg"><label>🖼️ 视频封面（缩略图）</label>
+        <div class="upload-mini" id="vThumbZone" onclick="document.getElementById('vThumbInput').click()">点击上传封面图</div>
+        <input type="file" id="vThumbInput" accept="image/*" style="display:none" onchange="handleVThumb(event)"/>
       </div>
       <div class="fr">
         <div class="fg"><label>👁️ 小眼睛</label><input type="number" id="vEyes" min="0" value="0"/></div>
@@ -144,38 +151,27 @@ select option{background:var(--bg4);color:var(--t1);}
         <div class="fg"><label>💰 成交数</label><input type="number" id="vSales" min="0" value="0"/></div>
       </div>
       <div class="fr">
-        <div class="fg"><label>💵 成交金额(r)</label><input type="number" id="vRevenue" min="0" value="0"/></div>
-        <div class="fg"><label>🎨 风格分类</label>
-          <div class="style-row"><select id="vStyle"><option value="">--选择--</option></select><button class="btn btn-sm btn-s" onclick="addNewStyle()">+</button></div>
-        </div>
+        <div class="fg"><label>💵 金额(r)</label><input type="number" id="vRevenue" min="0" value="0"/></div>
+        <div class="fg"><label>🎨 风格</label><div class="style-row"><select id="vStyle"><option value="">--选择--</option></select><button class="btn btn-sm btn-s" onclick="addNewStyle()">+</button></div></div>
       </div>
-      <div class="fg"><label>📝 备注</label><input type="text" id="vNote" placeholder="可选备注"/></div>
+      <div class="fg"><label>🔗 视频链接（可选）</label><input type="text" id="vLink" placeholder="粘贴小红书视频链接"/></div>
+      <div class="fg"><label>📝 备注（可选）</label><input type="text" id="vNote" placeholder="其他备注"/></div>
       <div class="bg"><button class="btn btn-p" onclick="addVideo()">✅ 录入</button></div>
     </div>
     <div class="card">
       <div class="card-t">📈 记录粉丝数</div>
-      <div class="fr">
-        <div class="fg"><label>日期</label><input type="date" id="fDate"/></div>
-        <div class="fg"><label>粉丝数</label><input type="number" id="fCount" min="0"/></div>
-      </div>
+      <div class="fr"><div class="fg"><label>日期</label><input type="date" id="fDate"/></div><div class="fg"><label>粉丝数</label><input type="number" id="fCount" min="0"/></div></div>
       <button class="btn btn-p" onclick="addFans()">✅ 记录</button>
     </div>
     <div class="card">
       <div class="card-t">🎨 管理风格分类</div>
       <div id="styleManager"></div>
-      <div class="bg" style="margin-top:8px;"><button class="btn btn-sm btn-s" onclick="addNewStyle()">➕ 新建分类</button></div>
+      <div class="bg" style="margin-top:8px;"><button class="btn btn-sm btn-s" onclick="addNewStyle()">➕ 新建</button></div>
     </div>
   </div>
 
   <div id="p-dash" class="pane">
-    <div class="card">
-      <div class="card-t">📊 周期选择</div>
-      <div class="bg">
-        <button class="btn btn-sm btn-s" onclick="setRange('week')">本周</button>
-        <button class="btn btn-sm btn-s" onclick="setRange('month')">本月</button>
-        <button class="btn btn-sm btn-s" onclick="setRange('all')">全部</button>
-      </div>
-    </div>
+    <div class="card"><div class="card-t">📊 周期</div><div class="bg"><button class="btn btn-sm btn-s" onclick="setRange('week')">本周</button><button class="btn btn-sm btn-s" onclick="setRange('month')">本月</button><button class="btn btn-sm btn-s" onclick="setRange('all')">全部</button></div></div>
     <div class="stat-grid" id="statGrid"></div>
     <div class="chart" id="eyesChart"></div>
     <div class="chart" id="salesChart"></div>
@@ -184,23 +180,13 @@ select option{background:var(--bg4);color:var(--t1);}
   </div>
 
   <div id="p-list" class="pane">
-    <div class="fr">
-      <div class="fg"><label>日期筛选</label><select id="listDateFilter" onchange="renderList()"><option value="">全部</option></select></div>
-      <div class="fg"><label>风格筛选</label><select id="listStyleFilter" onchange="renderList()"><option value="">全部风格</option></select></div>
-    </div>
+    <div class="fr"><div class="fg"><label>日期</label><select id="listDateFilter" onchange="renderList()"><option value="">全部</option></select></div><div class="fg"><label>风格</label><select id="listStyleFilter" onchange="renderList()"><option value="">全部</option></select></div></div>
     <div id="videoList"></div>
   </div>
 
   <div id="p-chat" class="pane">
-    <div class="chat-box">
-      <div class="chat-messages" id="chatMessages"><div class="chat-msg system">发送消息开始对话，AI可以访问你的运营数据</div></div>
-      <div class="chat-input-row"><input type="text" id="chatInput" placeholder="输入消息..." onkeydown="if(event.key==='Enter')sendChat()"/><button class="btn btn-p btn-sm" onclick="sendChat()" id="chatSendBtn">发送</button></div>
-    </div>
-    <div class="bg">
-      <button class="btn btn-sm btn-s" onclick="saveChat()">⭐ 收藏对话</button>
-      <button class="btn btn-sm btn-s" onclick="clearChat()">🗑️ 清空</button>
-      <button class="btn btn-sm btn-s" onclick="injectData()">📊 注入数据分析</button>
-    </div>
+    <div class="chat-box"><div class="chat-messages" id="chatMessages"><div class="chat-msg system">发送消息开始对话</div></div><div class="chat-input-row"><input type="text" id="chatInput" placeholder="输入消息..." onkeydown="if(event.key==='Enter')sendChat()"/><button class="btn btn-p btn-sm" onclick="sendChat()" id="chatSendBtn">发送</button></div></div>
+    <div class="bg"><button class="btn btn-sm btn-s" onclick="saveChat()">⭐ 收藏</button><button class="btn btn-sm btn-s" onclick="clearChat()">🗑️ 清空</button><button class="btn btn-sm btn-s" onclick="injectData()">📊 注入数据</button></div>
   </div>
 
   <div id="p-saved" class="pane"><div id="savedList"></div></div>
@@ -208,124 +194,145 @@ select option{background:var(--bg4);color:var(--t1);}
   <div id="p-data" class="pane">
     <div class="card"><div class="card-t">💾 导出</div><button class="btn btn-p" onclick="expAll()">📤 导出</button></div>
     <div class="card"><div class="card-t">📥 导入</div><button class="btn btn-p" onclick="document.getElementById('impIn').click()">📥 导入</button><input type="file" id="impIn" accept=".json" style="display:none" onchange="impAll(event)"/></div>
-    <div class="card"><div class="card-t" style="color:var(--ng);">⚠️ 清空</div><button class="btn btn-d" onclick="clearAllData()">🗑️ 清空</button></div>
+    <div class="card"><div class="card-t" style="color:var(--ng);">⚠️</div><button class="btn btn-d" onclick="clearAllData()">🗑️ 清空</button></div>
   </div>
 </div>
 
 <div class="modal-bg" id="editModal">
   <div class="modal">
-    <div class="modal-t">✏️ 编辑数据</div>
-    <div class="fr"><div class="fg"><label>标题</label><input type="text" id="eTitle"/></div><div class="fg"><label>日期</label><input type="date" id="eDate"/></div></div>
+    <div class="modal-t">✏️ 编辑</div>
+    <img id="eThumbImg" src="" alt="" style="max-height:100px;border-radius:6px;margin-bottom:8px;display:none;"/>
+    <div class="fr"><div class="fg"><label>标题</label><input type="text" id="eTitle"/></div><div class="fg"><label>时间</label><input type="datetime-local" id="eDate"/></div></div>
     <div class="fr"><div class="fg"><label>👁️</label><input type="number" id="eEyes" min="0"/></div><div class="fg"><label>❤️</label><input type="number" id="eLikes" min="0"/></div><div class="fg"><label>⭐</label><input type="number" id="eFavs" min="0"/></div></div>
     <div class="fr"><div class="fg"><label>💬</label><input type="number" id="eComments" min="0"/></div><div class="fg"><label>👤</label><input type="number" id="eAdds" min="0"/></div><div class="fg"><label>💰</label><input type="number" id="eSales" min="0"/></div></div>
-    <div class="fr"><div class="fg"><label>💵</label><input type="number" id="eRevenue" min="0"/></div><div class="fg"><label>🎨 风格</label><select id="eStyle"><option value="">--选择--</option></select></div></div>
+    <div class="fr"><div class="fg"><label>💵</label><input type="number" id="eRevenue" min="0"/></div><div class="fg"><label>🎨</label><select id="eStyle"><option value="">--选择--</option></select></div></div>
+    <div class="fg"><label>🔗 链接</label><input type="text" id="eLink"/></div>
     <div class="fg"><label>📝 备注</label><input type="text" id="eNote"/></div>
     <div class="modal-a"><button class="btn btn-d btn-sm" onclick="delVideo()">🗑️</button><button class="btn btn-s" onclick="closeEdit()">取消</button><button class="btn btn-p" onclick="saveEdit()">💾 保存</button></div>
   </div>
 </div>
 
 <div class="modal-bg" id="viewChatModal">
-  <div class="modal">
-    <div class="modal-t" id="viewChatTitle">对话记录</div>
-    <div id="viewChatContent" style="max-height:400px;overflow-y:auto;"></div>
-    <div class="modal-a"><button class="btn btn-d btn-sm" onclick="delSavedChat()">🗑️</button><button class="btn btn-s" onclick="document.getElementById('viewChatModal').classList.remove('on')">关闭</button></div>
-  </div>
+  <div class="modal"><div class="modal-t" id="viewChatTitle">对话</div><div id="viewChatContent" style="max-height:400px;overflow-y:auto;"></div><div class="modal-a"><button class="btn btn-d btn-sm" onclick="delSavedChat()">🗑️</button><button class="btn btn-s" onclick="document.getElementById('viewChatModal').classList.remove('on')">关闭</button></div></div>
 </div>
 
 <div class="tc" id="toastC"></div><script>
 function setTheme(t,b){document.documentElement.setAttribute('data-theme',t);localStorage.setItem('xhs_theme',t);document.querySelectorAll('.tsw button').forEach(function(x){x.classList.remove('on');});if(b)b.classList.add('on');}
 (function(){var s=localStorage.getItem('xhs_theme');if(s){document.documentElement.setAttribute('data-theme',s);setTimeout(function(){document.querySelectorAll('.tsw button').forEach(function(b){b.classList.remove('on');if((s==='dark'&&b.textContent.indexOf('深夜')!==-1)||(s==='light'&&b.textContent.indexOf('日间')!==-1))b.classList.add('on');});},0);}})();
 
+// DB for thumbnails
+var DB_NAME='XhsMgrDB',DB_VER=1,STORE='thumbs',db=null;
+function openDB(){return new Promise(function(ok,no){var r=indexedDB.open(DB_NAME,DB_VER);r.onupgradeneeded=function(e){e.target.result.createObjectStore(STORE,{keyPath:'id'});};r.onsuccess=function(e){db=e.target.result;ok();};r.onerror=function(e){no(e.target.error);};});}
+function putThumb(id,data){return new Promise(function(ok,no){var t=db.transaction(STORE,'readwrite');t.objectStore(STORE).put({id:id,data:data});t.oncomplete=function(){ok();};t.onerror=function(e){no(e.target.error);};});}
+function getThumb(id){return new Promise(function(ok,no){var t=db.transaction(STORE,'readonly'),r=t.objectStore(STORE).get(id);r.onsuccess=function(){ok(r.result?r.result.data:null);};r.onerror=function(e){no(e.target.error);};});}
+function removeThumb(id){return new Promise(function(ok,no){var t=db.transaction(STORE,'readwrite');t.objectStore(STORE).delete(id);t.oncomplete=function(){ok();};t.onerror=function(e){no(e.target.error);};});}
+function getAllThumbs(){return new Promise(function(ok,no){var t=db.transaction(STORE,'readonly'),r=t.objectStore(STORE).getAll();r.onsuccess=function(){ok(r.result||[]);};r.onerror=function(e){no(e.target.error);};});}
+function compress(dataUrl,mw){return new Promise(function(ok){var i=new Image();i.onload=function(){var w=i.naturalWidth,h=i.naturalHeight;if(w>mw){h=Math.round((mw/w)*h);w=mw;}var c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(i,0,0,w,h);ok(c.toDataURL('image/jpeg',0.6));};i.src=dataUrl;});}
+function readFile(f){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(e){ok(e.target.result);};r.onerror=function(e){no(e.target.error);};r.readAsDataURL(f);});}
+
 var S={videos:[],fans:[],savedChats:[],styles:[],api:{url:'',key:'',model:''}};
-var chatHistory=[],currentEditId=null,currentViewChatId=null,currentRange='week';
+var chatHistory=[],currentEditId=null,currentViewChatId=null,currentRange='week',vThumbData=null;
 function gid(){return Date.now().toString(36)+Math.random().toString(36).substr(2,5);}
 function today(){return new Date().toISOString().slice(0,10);}
+function nowLocal(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'T'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
 function escH(s){if(!s)return'';var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
-function loadS(){try{var s=localStorage.getItem('xhs_mgr2');if(s){var p=JSON.parse(s);S.videos=p.videos||[];S.fans=p.fans||[];S.savedChats=p.savedChats||[];S.styles=p.styles||[];}var a=localStorage.getItem('xhs_mgr2_api');if(a)S.api=JSON.parse(a);}catch(e){console.error(e);}}
-function saveS(){localStorage.setItem('xhs_mgr2',JSON.stringify({videos:S.videos,fans:S.fans,savedChats:S.savedChats,styles:S.styles}));}
+function loadS(){try{var s=localStorage.getItem('xhs_mgr3');if(s){var p=JSON.parse(s);S.videos=p.videos||[];S.fans=p.fans||[];S.savedChats=p.savedChats||[];S.styles=p.styles||[];}var a=localStorage.getItem('xhs_mgr3_api');if(a)S.api=JSON.parse(a);}catch(e){console.error(e);}}
+function saveS(){localStorage.setItem('xhs_mgr3',JSON.stringify({videos:S.videos,fans:S.fans,savedChats:S.savedChats,styles:S.styles}));}
 
-function init(){loadS();document.getElementById('vDate').value=today();document.getElementById('fDate').value=today();if(S.api.url&&S.api.key){document.getElementById('apiUrl').value=S.api.url;document.getElementById('apiKey').value=S.api.key;uSt('on','模型:'+(S.api.model||'未选'));}renderStyleOptions();renderStyleManager();}
+async function init(){await openDB();loadS();document.getElementById('vDate').value=nowLocal();document.getElementById('fDate').value=today();if(S.api.url&&S.api.key){document.getElementById('apiUrl').value=S.api.url;document.getElementById('apiKey').value=S.api.key;uSt('on','模型:'+(S.api.model||'未选'));}renderStyleOptions();renderStyleManager();}
 function sw(id,btn){document.querySelectorAll('.pane').forEach(function(e){e.classList.remove('on');});document.querySelectorAll('.tab').forEach(function(e){e.classList.remove('on');});document.getElementById('p-'+id).classList.add('on');btn.classList.add('on');if(id==='dash')renderDash();if(id==='list'){updateListFilters();renderList();}if(id==='saved')renderSaved();if(id==='add'){renderStyleOptions();renderStyleManager();}}
 function toast(m,t){var c=document.getElementById('toastC'),e=document.createElement('div');e.className='tt '+(t||'in');e.textContent=m;c.appendChild(e);setTimeout(function(){e.style.opacity='0';setTimeout(function(){e.remove();},300);},3000);}
 
 function uSt(s,t){document.getElementById('apiSt').innerHTML='<span class="sdot '+(s==='on'?'c-on':s==='ld'?'c-ld':'c-off')+'"></span><span>'+t+'</span>';}
 async function connApi(){var url=document.getElementById('apiUrl').value.trim(),key=document.getElementById('apiKey').value.trim();if(!url||!key){toast('请填API信息','er');return;}uSt('ld','连接中...');try{var r=await fetch(url.replace(/\/+$/,'')+'/models',{headers:{'Authorization':'Bearer '+key}});if(!r.ok)throw new Error('HTTP '+r.status);var d=await r.json(),ms=(d.data||d.models||[]).map(function(m){return m.id||m.name;}).sort();if(!ms.length)throw new Error('无模型');var sel=document.getElementById('chatMd');sel.innerHTML='<option value="">--选择--</option>';ms.forEach(function(n){sel.innerHTML+='<option value="'+n+'">'+n+'</option>';});if(S.api.model)sel.value=S.api.model;document.getElementById('mdCard').style.display='block';uSt('on',ms.length+'个模型');toast('连接成功','ok');}catch(e){uSt('off',e.message);toast('失败','er');}}
-function saveApi(){S.api.url=document.getElementById('apiUrl').value.trim();S.api.key=document.getElementById('apiKey').value.trim();localStorage.setItem('xhs_mgr2_api',JSON.stringify(S.api));toast('已保存','ok');}
-function saveMd(){S.api.model=document.getElementById('chatMd').value;localStorage.setItem('xhs_mgr2_api',JSON.stringify(S.api));uSt('on','模型:'+(S.api.model||'未选'));toast('已保存','ok');}
+function saveApi(){S.api.url=document.getElementById('apiUrl').value.trim();S.api.key=document.getElementById('apiKey').value.trim();localStorage.setItem('xhs_mgr3_api',JSON.stringify(S.api));toast('已保存','ok');}
+function saveMd(){S.api.model=document.getElementById('chatMd').value;localStorage.setItem('xhs_mgr3_api',JSON.stringify(S.api));uSt('on','模型:'+(S.api.model||'未选'));toast('已保存','ok');}
 async function callAI(msgs){if(!S.api.model)throw new Error('请选模型');var r=await fetch(S.api.url.replace(/\/+$/,'')+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+S.api.key},body:JSON.stringify({model:S.api.model,messages:msgs,temperature:.7,max_tokens:2000})});if(!r.ok)throw new Error('API错误');return(await r.json()).choices[0].message.content;}
 
 // Styles
 function renderStyleOptions(){var sel=document.getElementById('vStyle'),cur=sel.value;sel.innerHTML='<option value="">--选择--</option>';S.styles.forEach(function(s){sel.innerHTML+='<option value="'+escH(s)+'">'+escH(s)+'</option>';});if(cur)sel.value=cur;}
 function renderEditStyles(){var sel=document.getElementById('eStyle');sel.innerHTML='<option value="">--选择--</option>';S.styles.forEach(function(s){sel.innerHTML+='<option value="'+escH(s)+'">'+escH(s)+'</option>';});}
-function renderStyleManager(){var c=document.getElementById('styleManager');if(!S.styles.length){c.innerHTML='<div style="font-size:12px;color:var(--t3);">还没有分类，点击新建</div>';return;}c.innerHTML=S.styles.map(function(s,i){var count=S.videos.filter(function(v){return v.style===s;}).length;return'<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:var(--bg2);border-radius:6px;margin-bottom:4px;"><span style="font-size:12px;color:var(--t1);">🎨 '+escH(s)+' <span style="color:var(--t3);">('+count+'条)</span></span><button class="btn btn-d btn-sm" onclick="delStyle('+i+')">✕</button></div>';}).join('');}
-function addNewStyle(){var name=prompt('输入新的风格分类名称：');if(!name||!name.trim())return;name=name.trim();if(S.styles.indexOf(name)===-1){S.styles.push(name);saveS();}renderStyleOptions();renderStyleManager();document.getElementById('vStyle').value=name;toast('✅ 已添加: '+name,'ok');}
-function delStyle(i){var name=S.styles[i];if(!confirm('删除分类"'+name+'"？（已有数据不受影响）'))return;S.styles.splice(i,1);saveS();renderStyleOptions();renderStyleManager();toast('已删除','in');}
+function renderStyleManager(){var c=document.getElementById('styleManager');if(!S.styles.length){c.innerHTML='<div style="font-size:12px;color:var(--t3);">还没有分类</div>';return;}c.innerHTML=S.styles.map(function(s,i){var n=S.videos.filter(function(v){return v.style===s;}).length;return'<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 10px;background:var(--bg2);border-radius:6px;margin-bottom:3px;"><span style="font-size:12px;color:var(--t1);">🎨 '+escH(s)+' <span style="color:var(--t3);">('+n+')</span></span><button class="btn btn-d btn-sm" onclick="delStyle('+i+')">✕</button></div>';}).join('');}
+function addNewStyle(){var name=prompt('新风格名称：');if(!name||!name.trim())return;name=name.trim();if(S.styles.indexOf(name)===-1){S.styles.push(name);saveS();}renderStyleOptions();renderStyleManager();document.getElementById('vStyle').value=name;toast('✅ '+name,'ok');}
+function delStyle(i){if(!confirm('删除"'+S.styles[i]+'"？'))return;S.styles.splice(i,1);saveS();renderStyleOptions();renderStyleManager();}
 
-// Add
-function addVideo(){var title=document.getElementById('vTitle').value.trim(),date=document.getElementById('vDate').value;if(!title){toast('请填标题','er');return;}
-  S.videos.push({id:gid(),title:title,date:date,eyes:parseInt(document.getElementById('vEyes').value)||0,likes:parseInt(document.getElementById('vLikes').value)||0,favs:parseInt(document.getElementById('vFavs').value)||0,comments:parseInt(document.getElementById('vComments').value)||0,adds:parseInt(document.getElementById('vAdds').value)||0,sales:parseInt(document.getElementById('vSales').value)||0,revenue:parseInt(document.getElementById('vRevenue').value)||0,style:document.getElementById('vStyle').value,note:document.getElementById('vNote').value.trim(),addedAt:new Date().toISOString()});
-  saveS();toast('✅ 已录入','ok');document.getElementById('vTitle').value='';['vEyes','vLikes','vFavs','vComments','vAdds','vSales','vRevenue'].forEach(function(id){document.getElementById(id).value='0';});document.getElementById('vNote').value='';document.getElementById('vStyle').value='';}
+// Thumbnail upload
+async function handleVThumb(ev){var f=ev.target.files[0];if(!f)return;var data=await readFile(f);var thumb=await compress(data,300);vThumbData=thumb;document.getElementById('vThumbZone').innerHTML='<img src="'+thumb+'" style="max-height:80px;border-radius:4px;"/>';}
+
+// Add Video
+async function addVideo(){var title=document.getElementById('vTitle').value.trim(),dt=document.getElementById('vDate').value;if(!title){toast('请填标题','er');return;}
+  var id=gid();
+  var vid={id:id,title:title,datetime:dt,date:dt.slice(0,10),eyes:parseInt(document.getElementById('vEyes').value)||0,likes:parseInt(document.getElementById('vLikes').value)||0,favs:parseInt(document.getElementById('vFavs').value)||0,comments:parseInt(document.getElementById('vComments').value)||0,adds:parseInt(document.getElementById('vAdds').value)||0,sales:parseInt(document.getElementById('vSales').value)||0,revenue:parseInt(document.getElementById('vRevenue').value)||0,style:document.getElementById('vStyle').value,link:document.getElementById('vLink').value.trim(),note:document.getElementById('vNote').value.trim(),hasThumb:!!vThumbData,addedAt:new Date().toISOString()};
+  if(vThumbData)await putThumb(id,vThumbData);
+  S.videos.push(vid);saveS();toast('✅ 已录入','ok');
+  document.getElementById('vTitle').value='';document.getElementById('vDate').value=nowLocal();
+  ['vEyes','vLikes','vFavs','vComments','vAdds','vSales','vRevenue'].forEach(function(x){document.getElementById(x).value='0';});
+  document.getElementById('vStyle').value='';document.getElementById('vLink').value='';document.getElementById('vNote').value='';
+  vThumbData=null;document.getElementById('vThumbZone').innerHTML='点击上传封面图';document.getElementById('vThumbInput').value='';}
 function addFans(){var date=document.getElementById('fDate').value,count=parseInt(document.getElementById('fCount').value);if(!count){toast('请填粉丝数','er');return;}var ex=S.fans.find(function(f){return f.date===date;});if(ex){ex.count=count;}else{S.fans.push({date:date,count:count});}saveS();toast('✅ 已记录','ok');}// Dashboard
 function setRange(r){currentRange=r;renderDash();}
 function getDateRange(){var now=new Date(),start;if(currentRange==='week'){start=new Date(now);start.setDate(start.getDate()-6);}else if(currentRange==='month'){start=new Date(now);start.setMonth(start.getMonth()-1);}else{start=new Date('2020-01-01');}return{start:start.toISOString().slice(0,10),end:now.toISOString().slice(0,10)};}
-function renderDash(){
-  var range=getDateRange(),vids=S.videos.filter(function(v){return v.date>=range.start&&v.date<=range.end;});
-  var te=0,tl=0,tf=0,tc=0,ta=0,ts=0,tr=0;
-  vids.forEach(function(v){te+=v.eyes;tl+=v.likes;tf+=v.favs;tc+=v.comments;ta+=v.adds;ts+=v.sales;tr+=v.revenue;});
-  var cr=te>0?(ta/te*100).toFixed(1):'0',sr=te>0?(ts/te*100).toFixed(1):'0';
-  document.getElementById('statGrid').innerHTML=
-    '<div class="stat-card"><div class="sv">'+vids.length+'</div><div class="sl">视频数</div></div>'+
-    '<div class="stat-card"><div class="sv">'+te+'</div><div class="sl">👁️ 曝光</div></div>'+
-    '<div class="stat-card"><div class="sv">'+tl+'</div><div class="sl">❤️ 点赞</div></div>'+
-    '<div class="stat-card"><div class="sv">'+tf+'</div><div class="sl">⭐ 收藏</div></div>'+
-    '<div class="stat-card"><div class="sv">'+ta+'</div><div class="sl">👤 加人</div></div>'+
-    '<div class="stat-card"><div class="sv">'+ts+'</div><div class="sl">💰 成交</div></div>'+
-    '<div class="stat-card"><div class="sv">'+tr+'r</div><div class="sl">💵 收入</div></div>'+
-    '<div class="stat-card"><div class="sv">'+cr+'%</div><div class="sl">加人率</div></div>'+
-    '<div class="stat-card"><div class="sv">'+sr+'%</div><div class="sl">成交率</div></div>';
-  renderChart('eyesChart','👁️ 小眼睛趋势',vids,'eyes');
-  renderChart('salesChart','💰 成交趋势',vids,'sales');
-  renderChart('addsChart','👤 加人趋势',vids,'adds');
-  renderStyleChart(vids);}
-function renderChart(cid,title,vids,field){var dm={};vids.forEach(function(v){dm[v.date]=(dm[v.date]||0)+v[field];});var dates=Object.keys(dm).sort(),mx=Math.max.apply(null,dates.map(function(d){return dm[d];}).concat([1]));var c=document.getElementById(cid);if(!dates.length){c.innerHTML='<div class="chart-title">'+title+'</div><div class="empty"><p>暂无数据</p></div>';return;}var bars='';dates.forEach(function(d){var val=dm[d],pct=Math.max((val/mx)*100,2);bars+='<div class="chart-bar-wrap"><div class="chart-bar-value">'+val+'</div><div style="flex:1;display:flex;align-items:flex-end;width:100%;"><div class="chart-bar" style="height:'+pct+'%;width:100%;"></div></div><div class="chart-bar-label">'+d.slice(5)+'</div></div>';});c.innerHTML='<div class="chart-title">'+title+'</div><div class="chart-bars">'+bars+'</div>';}
-function renderStyleChart(vids){var c=document.getElementById('styleChart'),sm={};vids.forEach(function(v){var s=v.style||'未分类';if(!sm[s])sm[s]={total:0,sold:0,eyes:0,rev:0};sm[s].total++;if(v.sales>0)sm[s].sold+=v.sales;sm[s].eyes+=v.eyes;sm[s].rev+=v.revenue;});var keys=Object.keys(sm);if(!keys.length){c.innerHTML='<div class="chart-title">🎨 风格分析</div><div class="empty"><p>暂无数据</p></div>';return;}var mx=Math.max.apply(null,keys.map(function(k){return sm[k].total;}).concat([1]));keys.sort(function(a,b){return sm[b].rev-sm[a].rev;});var h='<div class="chart-title">🎨 风格分析（上架/售出/收入）</div><div style="display:flex;flex-direction:column;gap:6px;">';keys.forEach(function(k){var d=sm[k],pct=Math.max((d.total/mx)*100,5),rate=d.total>0?Math.round(d.sold/d.total*100):0;h+='<div style="display:flex;align-items:center;gap:8px;"><div style="min-width:60px;font-size:11px;color:var(--t2);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+escH(k)+'</div><div style="flex:1;background:var(--bg4);border-radius:4px;height:22px;overflow:hidden;"><div style="height:100%;width:'+pct+'%;background:var(--ac);border-radius:4px;"></div></div><div style="min-width:130px;font-size:10px;color:var(--t2);">📦'+d.total+' 💰'+d.sold+' ('+rate+'%) 💵'+d.rev+'r</div></div>';});h+='</div>';c.innerHTML=h;}
+function renderDash(){var range=getDateRange(),vids=S.videos.filter(function(v){return v.date>=range.start&&v.date<=range.end;});var te=0,tl=0,tf=0,tc=0,ta=0,ts=0,tr=0;vids.forEach(function(v){te+=v.eyes;tl+=v.likes;tf+=v.favs;tc+=v.comments;ta+=v.adds;ts+=v.sales;tr+=v.revenue;});var cr=te>0?(ta/te*100).toFixed(1):'0',sr=te>0?(ts/te*100).toFixed(1):'0';
+  document.getElementById('statGrid').innerHTML='<div class="stat-card"><div class="sv">'+vids.length+'</div><div class="sl">视频数</div></div><div class="stat-card"><div class="sv">'+te+'</div><div class="sl">👁️ 曝光</div></div><div class="stat-card"><div class="sv">'+tl+'</div><div class="sl">❤️ 点赞</div></div><div class="stat-card"><div class="sv">'+tf+'</div><div class="sl">⭐ 收藏</div></div><div class="stat-card"><div class="sv">'+ta+'</div><div class="sl">👤 加人</div></div><div class="stat-card"><div class="sv">'+ts+'</div><div class="sl">💰 成交</div></div><div class="stat-card"><div class="sv">'+tr+'r</div><div class="sl">💵 收入</div></div><div class="stat-card"><div class="sv">'+cr+'%</div><div class="sl">加人率</div></div><div class="stat-card"><div class="sv">'+sr+'%</div><div class="sl">成交率</div></div>';
+  renderChart('eyesChart','👁️ 小眼睛',vids,'eyes');renderChart('salesChart','💰 成交',vids,'sales');renderChart('addsChart','👤 加人',vids,'adds');renderStyleChart(vids);}
+function renderChart(cid,title,vids,field){var dm={};vids.forEach(function(v){dm[v.date]=(dm[v.date]||0)+v[field];});var dates=Object.keys(dm).sort(),mx=Math.max.apply(null,dates.map(function(d){return dm[d];}).concat([1]));var c=document.getElementById(cid);if(!dates.length){c.innerHTML='<div class="chart-title">'+title+'</div><div class="empty"><p>暂无</p></div>';return;}var bars='';dates.forEach(function(d){var v=dm[d],p=Math.max((v/mx)*100,2);bars+='<div class="chart-bar-wrap"><div class="chart-bar-value">'+v+'</div><div style="flex:1;display:flex;align-items:flex-end;width:100%;"><div class="chart-bar" style="height:'+p+'%;width:100%;"></div></div><div class="chart-bar-label">'+d.slice(5)+'</div></div>';});c.innerHTML='<div class="chart-title">'+title+'</div><div class="chart-bars">'+bars+'</div>';}
+function renderStyleChart(vids){var c=document.getElementById('styleChart'),sm={};vids.forEach(function(v){var s=v.style||'未分类';if(!sm[s])sm[s]={t:0,s:0,e:0,r:0};sm[s].t++;if(v.sales>0)sm[s].s+=v.sales;sm[s].e+=v.eyes;sm[s].r+=v.revenue;});var keys=Object.keys(sm);if(!keys.length){c.innerHTML='<div class="chart-title">🎨 风格分析</div><div class="empty"><p>暂无</p></div>';return;}var mx=Math.max.apply(null,keys.map(function(k){return sm[k].t;}).concat([1]));keys.sort(function(a,b){return sm[b].r-sm[a].r;});var h='<div class="chart-title">🎨 风格分析</div><div style="display:flex;flex-direction:column;gap:6px;">';keys.forEach(function(k){var d=sm[k],p=Math.max((d.t/mx)*100,5),rate=d.t>0?Math.round(d.s/d.t*100):0;h+='<div style="display:flex;align-items:center;gap:8px;"><div style="min-width:60px;font-size:11px;color:var(--t2);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">'+escH(k)+'</div><div style="flex:1;background:var(--bg4);border-radius:4px;height:22px;overflow:hidden;"><div style="height:100%;width:'+p+'%;background:var(--ac);border-radius:4px;"></div></div><div style="min-width:130px;font-size:10px;color:var(--t2);">📦'+d.t+' 💰'+d.s+' ('+rate+'%) 💵'+d.r+'r</div></div>';});h+='</div>';c.innerHTML=h;}
 
 // List
-function updateListFilters(){var dates=[...new Set(S.videos.map(function(v){return v.date;}))].sort().reverse();var dSel=document.getElementById('listDateFilter');dSel.innerHTML='<option value="">全部日期</option>';dates.forEach(function(d){dSel.innerHTML+='<option value="'+d+'">'+d+'</option>';});var styles=[...new Set(S.videos.map(function(v){return v.style||'';}).filter(Boolean))];var sSel=document.getElementById('listStyleFilter');sSel.innerHTML='<option value="">全部风格</option>';styles.forEach(function(s){sSel.innerHTML+='<option value="'+escH(s)+'">'+escH(s)+'</option>';});}
-function renderList(){var fd=document.getElementById('listDateFilter').value,fs=document.getElementById('listStyleFilter').value;var list=S.videos.slice();if(fd)list=list.filter(function(v){return v.date===fd;});if(fs)list=list.filter(function(v){return v.style===fs;});list.sort(function(a,b){return b.date.localeCompare(a.date)||b.eyes-a.eyes;});var c=document.getElementById('videoList');if(!list.length){c.innerHTML='<div class="empty"><div class="eic">📋</div><p>暂无记录</p></div>';return;}c.innerHTML=list.map(function(v){return'<div class="vid-item" onclick="openEdit(\''+v.id+'\')"><div class="vid-header"><div class="vid-title">'+escH(v.title)+(v.style?' <span style="color:var(--ac);font-size:11px;">🎨'+escH(v.style)+'</span>':'')+'</div><div class="vid-date">'+v.date+'</div></div><div class="vid-stats"><span>👁️<strong>'+v.eyes+'</strong></span><span>❤️<strong>'+v.likes+'</strong></span><span>⭐<strong>'+v.favs+'</strong></span><span>💬<strong>'+v.comments+'</strong></span><span>👤<strong>'+v.adds+'</strong></span><span>💰<strong>'+v.sales+'</strong></span><span>💵<strong>'+v.revenue+'r</strong></span></div>'+(v.note?'<div style="font-size:11px;color:var(--t3);margin-top:4px;">📝 '+escH(v.note)+'</div>':'')+'</div>';}).join('');}
+function updateListFilters(){var dates=[...new Set(S.videos.map(function(v){return v.date;}))].sort().reverse();var dSel=document.getElementById('listDateFilter');dSel.innerHTML='<option value="">全部</option>';dates.forEach(function(d){dSel.innerHTML+='<option value="'+d+'">'+d+'</option>';});var stys=[...new Set(S.videos.map(function(v){return v.style||'';}).filter(Boolean))];var sSel=document.getElementById('listStyleFilter');sSel.innerHTML='<option value="">全部风格</option>';stys.forEach(function(s){sSel.innerHTML+='<option value="'+escH(s)+'">'+escH(s)+'</option>';});}
+async function renderList(){var fd=document.getElementById('listDateFilter').value,fs=document.getElementById('listStyleFilter').value;var list=S.videos.slice();if(fd)list=list.filter(function(v){return v.date===fd;});if(fs)list=list.filter(function(v){return v.style===fs;});list.sort(function(a,b){return(b.datetime||b.date).localeCompare(a.datetime||a.date);});var c=document.getElementById('videoList');if(!list.length){c.innerHTML='<div class="empty"><div class="eic">📋</div><p>暂无</p></div>';return;}
+  var parts=[];
+  for(var i=0;i<list.length;i++){var v=list[i];var thumb=v.hasThumb?await getThumb(v.id):null;
+    var thumbHtml=thumb?'<img class="vid-thumb" src="'+thumb+'" alt=""/>':'<div class="vid-thumb-empty">📹</div>';
+    var timeStr=v.datetime?v.datetime.replace('T',' '):v.date;
+    parts.push('<div class="vid-item" onclick="openEdit(\''+v.id+'\')">'+thumbHtml+'<div class="vid-info"><div class="vid-header"><div class="vid-title">'+escH(v.title)+(v.style?' <span style="color:var(--ac);font-size:10px;">🎨'+escH(v.style)+'</span>':'')+'</div><div class="vid-date">'+timeStr+'</div></div><div class="vid-stats"><span>👁️<strong>'+v.eyes+'</strong></span><span>❤️<strong>'+v.likes+'</strong></span><span>⭐<strong>'+v.favs+'</strong></span><span>💬<strong>'+v.comments+'</strong></span><span>👤<strong>'+v.adds+'</strong></span><span>💰<strong>'+v.sales+'</strong></span><span>💵<strong>'+v.revenue+'r</strong></span></div>'+(v.link?'<div style="font-size:10px;color:var(--ac);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">🔗 '+escH(v.link)+'</div>':'')+(v.note?'<div style="font-size:10px;color:var(--t3);margin-top:2px;">📝 '+escH(v.note)+'</div>':'')+'</div></div>');}
+  c.innerHTML=parts.join('');}
 
 // Edit
-function openEdit(id){var v=S.videos.find(function(x){return x.id===id;});if(!v)return;currentEditId=id;document.getElementById('eTitle').value=v.title;document.getElementById('eDate').value=v.date;document.getElementById('eEyes').value=v.eyes;document.getElementById('eLikes').value=v.likes;document.getElementById('eFavs').value=v.favs;document.getElementById('eComments').value=v.comments;document.getElementById('eAdds').value=v.adds;document.getElementById('eSales').value=v.sales;document.getElementById('eRevenue').value=v.revenue;document.getElementById('eNote').value=v.note||'';renderEditStyles();document.getElementById('eStyle').value=v.style||'';document.getElementById('editModal').classList.add('on');}
+async function openEdit(id){var v=S.videos.find(function(x){return x.id===id;});if(!v)return;currentEditId=id;
+  var thumb=v.hasThumb?await getThumb(id):null;var imgEl=document.getElementById('eThumbImg');if(thumb){imgEl.src=thumb;imgEl.style.display='block';}else{imgEl.style.display='none';}
+  document.getElementById('eTitle').value=v.title;document.getElementById('eDate').value=v.datetime||v.date;
+  document.getElementById('eEyes').value=v.eyes;document.getElementById('eLikes').value=v.likes;document.getElementById('eFavs').value=v.favs;
+  document.getElementById('eComments').value=v.comments;document.getElementById('eAdds').value=v.adds;document.getElementById('eSales').value=v.sales;
+  document.getElementById('eRevenue').value=v.revenue;document.getElementById('eLink').value=v.link||'';document.getElementById('eNote').value=v.note||'';
+  renderEditStyles();document.getElementById('eStyle').value=v.style||'';
+  document.getElementById('editModal').classList.add('on');}
 function closeEdit(){document.getElementById('editModal').classList.remove('on');currentEditId=null;}
-function saveEdit(){var v=S.videos.find(function(x){return x.id===currentEditId;});if(!v)return;v.title=document.getElementById('eTitle').value.trim();v.date=document.getElementById('eDate').value;v.eyes=parseInt(document.getElementById('eEyes').value)||0;v.likes=parseInt(document.getElementById('eLikes').value)||0;v.favs=parseInt(document.getElementById('eFavs').value)||0;v.comments=parseInt(document.getElementById('eComments').value)||0;v.adds=parseInt(document.getElementById('eAdds').value)||0;v.sales=parseInt(document.getElementById('eSales').value)||0;v.revenue=parseInt(document.getElementById('eRevenue').value)||0;v.style=document.getElementById('eStyle').value;v.note=document.getElementById('eNote').value.trim();saveS();closeEdit();renderList();toast('已保存','ok');}
-function delVideo(){if(!confirm('确定删除？'))return;S.videos=S.videos.filter(function(x){return x.id!==currentEditId;});saveS();closeEdit();renderList();toast('已删除','in');}
+function saveEdit(){var v=S.videos.find(function(x){return x.id===currentEditId;});if(!v)return;
+  v.title=document.getElementById('eTitle').value.trim();var dt=document.getElementById('eDate').value;v.datetime=dt;v.date=dt.slice(0,10);
+  v.eyes=parseInt(document.getElementById('eEyes').value)||0;v.likes=parseInt(document.getElementById('eLikes').value)||0;v.favs=parseInt(document.getElementById('eFavs').value)||0;
+  v.comments=parseInt(document.getElementById('eComments').value)||0;v.adds=parseInt(document.getElementById('eAdds').value)||0;v.sales=parseInt(document.getElementById('eSales').value)||0;
+  v.revenue=parseInt(document.getElementById('eRevenue').value)||0;v.style=document.getElementById('eStyle').value;v.link=document.getElementById('eLink').value.trim();v.note=document.getElementById('eNote').value.trim();
+  saveS();closeEdit();renderList();toast('已保存','ok');}
+async function delVideo(){if(!confirm('确定删除？'))return;var v=S.videos.find(function(x){return x.id===currentEditId;});if(v&&v.hasThumb)await removeThumb(currentEditId);S.videos=S.videos.filter(function(x){return x.id!==currentEditId;});saveS();closeEdit();renderList();toast('已删除','in');}
 
 // Chat
-function sendChat(){var input=document.getElementById('chatInput'),msg=input.value.trim();if(!msg)return;chatHistory.push({role:'user',content:msg});renderChatUI();input.value='';var btn=document.getElementById('chatSendBtn');btn.disabled=true;btn.textContent='...';callAI(chatHistory).then(function(reply){chatHistory.push({role:'assistant',content:reply});renderChatUI();}).catch(function(e){chatHistory.push({role:'assistant',content:'❌ '+e.message});renderChatUI();}).finally(function(){btn.disabled=false;btn.textContent='发送';});}
+function sendChat(){var input=document.getElementById('chatInput'),msg=input.value.trim();if(!msg)return;chatHistory.push({role:'user',content:msg});renderChatUI();input.value='';var btn=document.getElementById('chatSendBtn');btn.disabled=true;btn.textContent='...';callAI(chatHistory).then(function(r){chatHistory.push({role:'assistant',content:r});renderChatUI();}).catch(function(e){chatHistory.push({role:'assistant',content:'❌ '+e.message});renderChatUI();}).finally(function(){btn.disabled=false;btn.textContent='发送';});}
 function renderChatUI(){var c=document.getElementById('chatMessages');c.innerHTML=chatHistory.map(function(m){return'<div class="chat-msg '+(m.role==='user'?'user':'ai')+'">'+escH(m.content).replace(/\n/g,'<br>')+'</div>';}).join('');c.scrollTop=c.scrollHeight;}
 function clearChat(){chatHistory=[];document.getElementById('chatMessages').innerHTML='<div class="chat-msg system">对话已清空</div>';}
-function injectData(){var range=getDateRange(),vids=S.videos.filter(function(v){return v.date>=range.start&&v.date<=range.end;});var summary='以下是我的小红书运营数据（'+currentRange+'）：\n共'+vids.length+'条视频\n';var te=0,tl=0,tf=0,tc=0,ta=0,ts=0,tr=0;vids.forEach(function(v){te+=v.eyes;tl+=v.likes;tf+=v.favs;tc+=v.comments;ta+=v.adds;ts+=v.sales;tr+=v.revenue;});summary+='总曝光:'+te+' 总点赞:'+tl+' 总收藏:'+tf+' 总评论:'+tc+' 总加人:'+ta+' 总成交:'+ts+' 总收入:'+tr+'r\n';summary+='加人率:'+(te>0?(ta/te*100).toFixed(1):0)+'% 成交率:'+(te>0?(ts/te*100).toFixed(1):0)+'%\n\n';
-  var sm={};vids.forEach(function(v){var s=v.style||'未分类';if(!sm[s])sm[s]={t:0,s:0,r:0};sm[s].t++;sm[s].s+=v.sales;sm[s].r+=v.revenue;});summary+='风格分析：\n';Object.keys(sm).forEach(function(k){var d=sm[k];summary+=k+': 上架'+d.t+' 售出'+d.s+' 收入'+d.r+'r 售出率'+(d.t>0?Math.round(d.s/d.t*100):0)+'%\n';});
-  summary+='\n各视频明细：\n';vids.forEach(function(v){summary+=v.date+' ['+escH(v.style||'未分类')+'] '+v.title+' 👁️'+v.eyes+' ❤️'+v.likes+' ⭐'+v.favs+' 💬'+v.comments+' 👤'+v.adds+' 💰'+v.sales+' 💵'+v.revenue+'r\n';});
-  if(S.fans.length){summary+='\n粉丝记录：\n';S.fans.sort(function(a,b){return a.date.localeCompare(b.date);}).forEach(function(f){summary+=f.date+': '+f.count+'粉\n';});}
-  chatHistory.push({role:'user',content:summary+'\n请根据以上数据分析我的运营情况，特别是哪些风格最受欢迎、哪些视频表现好、给出具体改进建议。'});renderChatUI();
-  var btn=document.getElementById('chatSendBtn');btn.disabled=true;btn.textContent='...';callAI(chatHistory).then(function(reply){chatHistory.push({role:'assistant',content:reply});renderChatUI();}).catch(function(e){chatHistory.push({role:'assistant',content:'❌ '+e.message});renderChatUI();}).finally(function(){btn.disabled=false;btn.textContent='发送';});}
+function injectData(){var range=getDateRange(),vids=S.videos.filter(function(v){return v.date>=range.start&&v.date<=range.end;});var s='我的小红书运营数据（'+currentRange+'）：\n共'+vids.length+'条视频\n';var te=0,tl=0,tf=0,tc=0,ta=0,ts=0,tr=0;vids.forEach(function(v){te+=v.eyes;tl+=v.likes;tf+=v.favs;tc+=v.comments;ta+=v.adds;ts+=v.sales;tr+=v.revenue;});
+  s+='总曝光:'+te+' 点赞:'+tl+' 收藏:'+tf+' 评论:'+tc+' 加人:'+ta+' 成交:'+ts+' 收入:'+tr+'r\n加人率:'+(te>0?(ta/te*100).toFixed(1):0)+'% 成交率:'+(te>0?(ts/te*100).toFixed(1):0)+'%\n\n';
+  var sm={};vids.forEach(function(v){var st=v.style||'未分类';if(!sm[st])sm[st]={t:0,s:0,r:0};sm[st].t++;sm[st].s+=v.sales;sm[st].r+=v.revenue;});s+='风格分析：\n';Object.keys(sm).forEach(function(k){var d=sm[k];s+=k+': 上架'+d.t+' 售出'+d.s+' 收入'+d.r+'r 售出率'+(d.t>0?Math.round(d.s/d.t*100):0)+'%\n';});
+  s+='\n明细：\n';vids.forEach(function(v){s+=(v.datetime||v.date)+' ['+escH(v.style||'未分类')+'] '+v.title+' 👁️'+v.eyes+' ❤️'+v.likes+' ⭐'+v.favs+' 💬'+v.comments+' 👤'+v.adds+' 💰'+v.sales+' 💵'+v.revenue+'r\n';});
+  if(S.fans.length){s+='\n粉丝：\n';S.fans.sort(function(a,b){return a.date.localeCompare(b.date);}).forEach(function(f){s+=f.date+': '+f.count+'\n';});}
+  chatHistory.push({role:'user',content:s+'\n请分析运营情况，特别是哪些风格最受欢迎、什么时间发帖效果好、给出建议。'});renderChatUI();
+  var btn=document.getElementById('chatSendBtn');btn.disabled=true;btn.textContent='...';callAI(chatHistory).then(function(r){chatHistory.push({role:'assistant',content:r});renderChatUI();}).catch(function(e){chatHistory.push({role:'assistant',content:'❌ '+e.message});renderChatUI();}).finally(function(){btn.disabled=false;btn.textContent='发送';});}
 
 // Saved
 function saveChat(){if(!chatHistory.length){toast('没有对话','er');return;}S.savedChats.push({id:gid(),date:today(),messages:chatHistory.slice(),savedAt:new Date().toISOString()});saveS();toast('⭐ 已收藏','ok');}
-function renderSaved(){var c=document.getElementById('savedList');if(!S.savedChats.length){c.innerHTML='<div class="empty"><div class="eic">⭐</div><p>没有收藏</p></div>';return;}var grouped={};S.savedChats.forEach(function(ch){if(!grouped[ch.date])grouped[ch.date]=[];grouped[ch.date].push(ch);});var dates=Object.keys(grouped).sort().reverse(),h='';dates.forEach(function(d){h+='<div style="font-size:12px;color:var(--t3);margin:10px 0 6px;">📂 '+d+'</div>';grouped[d].forEach(function(ch){var preview=ch.messages.length>0?ch.messages[0].content.slice(0,80)+'...':'空';h+='<div class="saved-item" onclick="viewSavedChat(\''+ch.id+'\')"><div class="saved-date">'+ch.savedAt.slice(11,16)+' · '+ch.messages.length+'条</div><div class="saved-preview">'+escH(preview)+'</div></div>';});});c.innerHTML=h;}
+function renderSaved(){var c=document.getElementById('savedList');if(!S.savedChats.length){c.innerHTML='<div class="empty"><div class="eic">⭐</div><p>没有收藏</p></div>';return;}var g={};S.savedChats.forEach(function(ch){if(!g[ch.date])g[ch.date]=[];g[ch.date].push(ch);});var dates=Object.keys(g).sort().reverse(),h='';dates.forEach(function(d){h+='<div style="font-size:12px;color:var(--t3);margin:10px 0 6px;">📂 '+d+'</div>';g[d].forEach(function(ch){var preview=ch.messages.length>0?ch.messages[0].content.slice(0,80)+'...':'空';h+='<div class="saved-item" onclick="viewSavedChat(\''+ch.id+'\')"><div class="saved-date">'+ch.savedAt.slice(11,16)+' · '+ch.messages.length+'条</div><div class="saved-preview">'+escH(preview)+'</div></div>';});});c.innerHTML=h;}
 function viewSavedChat(id){var ch=S.savedChats.find(function(x){return x.id===id;});if(!ch)return;currentViewChatId=id;document.getElementById('viewChatTitle').textContent='📂 '+ch.date;document.getElementById('viewChatContent').innerHTML=ch.messages.map(function(m){return'<div class="chat-msg '+(m.role==='user'?'user':'ai')+'" style="margin-bottom:6px;">'+escH(m.content).replace(/\n/g,'<br>')+'</div>';}).join('');document.getElementById('viewChatModal').classList.add('on');}
 function delSavedChat(){if(!confirm('删除？'))return;S.savedChats=S.savedChats.filter(function(x){return x.id!==currentViewChatId;});saveS();document.getElementById('viewChatModal').classList.remove('on');renderSaved();toast('已删除','in');}
 
 // Data
-function expAll(){var blob=new Blob([JSON.stringify({v:'2.0',at:new Date().toISOString(),videos:S.videos,fans:S.fans,savedChats:S.savedChats,styles:S.styles})],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='xhs_data_'+today()+'.json';a.click();toast('✅ 已导出','ok');}
-function impAll(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){try{var d=JSON.parse(e.target.result);var eV=new Set(S.videos.map(function(x){return x.id;})),eC=new Set(S.savedChats.map(function(x){return x.id;}));var added=0;
-  (d.videos||[]).forEach(function(v){if(!eV.has(v.id)){S.videos.push(v);added++;}});
+async function expAll(){showToast('打包中...','in');var thumbs=await getAllThumbs(),tm={};thumbs.forEach(function(t){tm[t.id]=t.data;});var blob=new Blob([JSON.stringify({v:'3.0',at:new Date().toISOString(),videos:S.videos,fans:S.fans,savedChats:S.savedChats,styles:S.styles,thumbs:tm})],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='xhs_data_'+today()+'.json';a.click();toast('✅ 已导出','ok');}
+async function impAll(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=async function(e){try{var d=JSON.parse(e.target.result);var eV=new Set(S.videos.map(function(x){return x.id;})),eC=new Set(S.savedChats.map(function(x){return x.id;}));var added=0,tm=d.thumbs||{};
+  for(var i=0;i<(d.videos||[]).length;i++){var v=d.videos[i];if(!eV.has(v.id)){S.videos.push(v);if(v.hasThumb&&tm[v.id])await putThumb(v.id,tm[v.id]);added++;}}
   (d.fans||[]).forEach(function(f){var ex=S.fans.find(function(x){return x.date===f.date;});if(!ex){S.fans.push(f);added++;}});
   (d.savedChats||[]).forEach(function(c){if(!eC.has(c.id)){S.savedChats.push(c);added++;}});
   (d.styles||[]).forEach(function(s){if(S.styles.indexOf(s)===-1)S.styles.push(s);});
   saveS();toast('✅ 新增 '+added+' 条','ok');}catch(e){toast('失败','er');}};r.readAsText(f);ev.target.value='';}
-function clearAllData(){if(!confirm('⚠️ 确定清空？'))return;if(!confirm('再次确认？'))return;S.videos=[];S.fans=[];S.savedChats=[];S.styles=[];saveS();toast('已清空','in');}
+async function clearAllData(){if(!confirm('⚠️ 确定清空？'))return;if(!confirm('再次确认？'))return;var thumbs=await getAllThumbs();for(var i=0;i<thumbs.length;i++)await removeThumb(thumbs[i].id);S.videos=[];S.fans=[];S.savedChats=[];S.styles=[];saveS();toast('已清空','in');}
 
 init();
 </script>
